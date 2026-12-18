@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf, flashes with context %}
+{% block body %}
+<main class="auth-page">
+  <div class="auth-card">
+    <a class="auth-brand" href="{{ url_for('web.home') }}" aria-label="313 BANK">
+      <img class="brand-light" src="{{ url_for('static', filename='brand/313-bank-light.svg') }}" alt="313 BANK" width="150">
+      <img class="brand-dark" src="{{ url_for('static', filename='brand/313-bank-dark.svg') }}" alt="" width="150">
+    </a>
+    {{ flashes() }}
+    {% block card %}{% endblock %}
+  </div>
+  <p class="auth-foot">313 BANK is a development simulation. No real money, no real banking services.</p>
+</main>
+{% endblock %}

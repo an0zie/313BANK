@@ -1,0 +1,17 @@
+{% extends "auth_base.html" %}
+{% from "_macros.html" import csrf, flashes with context %}
+{% block title %}Confirm your email{% endblock %}
+{% block card %}
+<h1>Confirm your email</h1>
+{% if token %}
+<p class="muted">One more step to activate your account.</p>
+<form method="post" action="{{ url_for('web.verify_email') }}" class="stack">
+  {{ csrf() }}
+  <input type="hidden" name="token" value="{{ token }}">
+  <button class="btn btn-primary" type="submit">Confirm my email</button>
+</form>
+{% else %}
+<p class="muted">This link does not work any more. Sign in, or ask for a new one by registering again.</p>
+<a class="btn" href="{{ url_for('web.login') }}">Back to sign in</a>
+{% endif %}
+{% endblock %}

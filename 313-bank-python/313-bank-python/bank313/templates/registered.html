@@ -1,0 +1,16 @@
+{% extends "auth_base.html" %}
+{% block title %}Check your email{% endblock %}
+{% block card %}
+{% if auto %}
+<h1>Your account is ready</h1>
+<p class="muted">Email confirmation is switched off on this server, so you can sign in right away.</p>
+<a class="btn btn-primary" href="{{ url_for('web.login') }}">Sign in</a>
+{% else %}
+<h1>Check your email</h1>
+<p class="muted">If this email address can be used, we have sent a confirmation link. It is valid for 24 hours.</p>
+{% if link %}
+<div class="note"><b>Local development only.</b> SHOW_DEV_LINKS is on, so here is the link: <a href="{{ link }}">confirm my email</a></div>
+{% endif %}
+<a class="btn" href="{{ url_for('web.login') }}">Back to sign in</a>
+{% endif %}
+{% endblock %}

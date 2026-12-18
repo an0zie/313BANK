@@ -1,0 +1,57 @@
+{% extends "app_base.html" %}
+{% block title %}Overview{% endblock %}
+{% block crumb %}Overview{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow"><span class="pulse"></span> PERSONAL FINANCE</div>
+    <h1>Your money, <span class="accent">in focus.</span></h1>
+    <p class="muted">Welcome back, {{ me.name.split()[0] }}. Balances come straight from the ledger.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-primary" href="{{ url_for('web.payments') }}">Send money</a>
+    <a class="btn" href="{{ url_for('web.accounts') }}">Manage accounts</a>
+  </div>
+</div>
+
+<section>
+  <div class="section-heading"><h2>Your wallets</h2><a href="{{ url_for('web.accounts') }}">All accounts</a></div>
+  <div class="grid grid-3">
+    {% for w in wallets %}
+    <article class="card wallet-card {{ 'wallet-primary' if w.is_primary }}">
+      <div class="wallet-head"><span class="chip">{{ w.currency }}</span>{% if w.is_primary %}<span class="chip chip-soft">Primary</span>{% endif %}</div>
+      <div class="balance">{{ w.balance_minor | money(w.currency) }}</div>
+      <small class="muted">Available balance</small>
+    </article>
+    {% else %}
+    <article class="card"><p class="muted">You have no wallets yet.</p><a class="btn" href="{{ url_for('web.accounts') }}">Open a wallet</a></article>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="grid grid-2">
+  <section class="card">
+    <div class="section-heading"><h2>Recent activity</h2><a href="{{ url_for('web.transactions') }}">See all</a></div>
+    {% if recent %}
+    <ul class="list">
+      {% for r in recent %}
+      <li>
+        <div><b>{{ r.counterparty or r.type|title }}</b><small class="muted">{{ r.description or r.type|title }} &middot; {{ r.posted_at|when }}</small></div>
+        <span class="amount {{ 'amount-in' if r.direction == 'CREDIT' else 'amount-out' }}">{{ '+' if r.direction == 'CREDIT' else '-' }}{{ r.amount_minor | money(r.currency) }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="muted">Nothing here yet. Add demo funds on the Accounts page to get started.</p>{% endif %}
+  </section>
+  <section class="card">
+    <div class="section-heading"><h2>Notifications</h2><a href="{{ url_for('web.notifications') }}">See all</a></div>
+    {% if notes %}
+    <ul class="list">
+      {% for n in notes %}
+      <li><div><b>{{ n.title }}{% if not n.read_at %} <span class="chip chip-new">new</span>{% endif %}</b><small class="muted">{{ n.body }}</small></div></li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="muted">You are all caught up.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

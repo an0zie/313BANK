@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf, flashes with context %}
+{% set nav = [
+  ("overview", "Overview", "/"), ("accounts", "Accounts", "/accounts"), ("payments", "Payments", "/payments"),
+  ("cards", "Cards", "/cards"), ("transactions", "Transactions", "/transactions"),
+  ("exchange", "Exchange", "/exchange"), ("savings", "Savings", "/savings"),
+  ("investments", "Investments", "/investments"), ("crypto", "Crypto", "/crypto"),
+  ("analytics", "Analytics", "/analytics")] %}
+{% set initials = me.name.split()[:2] | map('first') | join | upper %}
+{% block body %}
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <a href="{{ url_for('web.home') }}" aria-label="313 BANK"><img src="{{ url_for('static', filename='brand/313-bank-dark.svg') }}" alt="313 BANK" width="130"></a>
+      <button class="icon-button mobile-only" data-toggle-menu aria-label="Close navigation">&times;</button>
+    </div>
+    <span class="nav-caption">YOUR FINANCES</span>
+    <nav class="main-nav" aria-label="Main navigation">
+      {% for key, label, href in nav %}
+        <a href="{{ href }}" class="nav-link {{ 'nav-link-active' if section == key }}">{{ label }}</a>
+      {% endfor %}
+      <div class="nav-divider"></div>
+      <a href="/notifications" class="nav-link {{ 'nav-link-active' if section == 'notifications' }}">Notifications</a>
+      <a href="/settings" class="nav-link {{ 'nav-link-active' if section == 'settings' }}">Settings</a>
+      {% if me.role == 'ADMIN' %}<a href="/admin" class="nav-link {{ 'nav-link-active' if section == 'admin' }}">Administration</a>{% endif %}
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="/help" class="nav-link">Help centre</a>
+      <div class="profile-row">
+        <div class="avatar">{{ initials }}</div>
+        <div class="profile-copy"><b>{{ me.name }}</b><small>Personal account</small></div>
+        <form method="post" action="{{ url_for('web.logout') }}">{{ csrf() }}<button class="icon-button" title="Sign out" aria-label="Sign out">&#x23FB;</button></form>
+      </div>
+    </div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar">
+      <button class="icon-button mobile-only" data-toggle-menu aria-label="Open navigation">&#9776;</button>
+      <div class="breadcrumbs"><span>Personal</span><span class="slash">/</span><b>{% block crumb %}{% endblock %}</b></div>
+      <div class="topbar-actions">
+        <button class="icon-button" data-toggle-theme aria-label="Switch light and dark theme" title="Switch theme">&#9680;</button>
+        <a class="icon-button" href="/notifications" aria-label="Notifications" title="Notifications">&#9993;</a>
+        <div class="avatar avatar-small">{{ initials }}</div>
+      </div>
+    </header>
+    <div class="page-content">
+      {{ flashes() }}
+      {% block content %}{% endblock %}
+      <footer class="page-footer"><span>&copy; 2026 313 BANK</span><span>Simulation only. No real money.</span><span>v{{ version }}</span></footer>
+    </div>
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "auth_base.html" %}
+{% from "_macros.html" import csrf, flashes with context %}
+{% block title %}Sign in{% endblock %}
+{% block card %}
+<h1>Welcome back</h1>
+<p class="muted">Sign in to your 313 BANK workspace.</p>
+<form method="post" action="{{ url_for('web.login') }}" class="stack">
+  {{ csrf() }}
+  <input type="hidden" name="next" value="{{ next or '' }}">
+  <label>Email <input type="email" name="email" value="{{ email or '' }}" autocomplete="username" required autofocus></label>
+  <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+  <button class="btn btn-primary" type="submit">Sign in</button>
+</form>
+<p class="auth-links"><a href="{{ url_for('web.forgot_password') }}">Forgot your password?</a> &middot; <a href="{{ url_for('web.register') }}">Open an account</a></p>
+{% endblock %}

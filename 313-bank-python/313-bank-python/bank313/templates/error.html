@@ -1,0 +1,7 @@
+{% extends "auth_base.html" %}
+{% block title %}Error {{ status }}{% endblock %}
+{% block card %}
+<h1>{{ status }}</h1>
+<p class="muted">{{ message }}</p>
+<a class="btn" href="{{ url_for('web.home') }}">Back to overview</a>
+{% endblock %}

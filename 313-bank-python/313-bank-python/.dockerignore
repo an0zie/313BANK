@@ -1,0 +1,13 @@
+.DS_Store
+.gitignore
+.git
+README.md
+Dockerfile
+venv/
+.venv/
+tests/
+.pytest_cache/
+*.pyc
+.env
+.env.*
+__pycache__/

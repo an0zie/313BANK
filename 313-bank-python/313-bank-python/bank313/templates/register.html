@@ -1,0 +1,16 @@
+{% extends "auth_base.html" %}
+{% from "_macros.html" import csrf, flashes with context %}
+{% block title %}Open an account{% endblock %}
+{% block card %}
+<h1>Open your account</h1>
+<p class="muted">It takes a minute. Use a password of at least 12 characters.</p>
+<form method="post" action="{{ url_for('web.register') }}" class="stack">
+  {{ csrf() }}
+  <label>Full name <input type="text" name="name" value="{{ name or '' }}" autocomplete="name" minlength="2" maxlength="100" required autofocus></label>
+  <label>Email <input type="email" name="email" value="{{ email or '' }}" autocomplete="email" required></label>
+  <label>Password <input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+  <label class="check"><input type="checkbox" name="accepted_terms" required> I understand this is a simulation and accept the terms.</label>
+  <button class="btn btn-primary" type="submit">Create account</button>
+</form>
+<p class="auth-links">Already registered? <a href="{{ url_for('web.login') }}">Sign in</a></p>
+{% endblock %}

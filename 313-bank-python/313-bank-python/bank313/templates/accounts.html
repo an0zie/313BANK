@@ -1,0 +1,45 @@
+{% extends "app_base.html" %}
+{% block title %}Accounts{% endblock %}
+{% block crumb %}Accounts{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow"><span class="pulse"></span> LEDGER BACKED</div>
+    <h1>Accounts<span class="accent"> .</span></h1>
+    <p class="muted">Your wallets and their balances, worked out from posted ledger entries.</p>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  {% for w in wallets %}
+  <article class="card wallet-card {{ 'wallet-primary' if w.is_primary }}">
+    <div class="wallet-head"><span class="chip">{{ w.currency }}</span><span class="chip chip-soft">{{ w.status|title }}</span>{% if w.is_primary %}<span class="chip chip-soft">Primary</span>{% endif %}</div>
+    <div class="balance">{{ w.balance_minor | money(w.currency) }}</div>
+    {% if funding and w.status == 'ACTIVE' %}
+    <form method="post" action="{{ url_for('web.fund_wallet', wallet_id=w.id) }}" class="inline-form">
+      {{ csrf() }}
+      <input type="hidden" name="key" value="{{ fund_key }}-{{ loop.index }}">
+      <label class="sr-only" for="amt-{{ loop.index }}">Demo amount</label>
+      <select name="amount" id="amt-{{ loop.index }}">
+        <option value="100">Add 100.00</option><option value="500">Add 500.00</option><option value="1000">Add 1,000.00</option>
+      </select>
+      <button class="btn" type="submit">Add demo funds</button>
+    </form>
+    <small class="muted">Simulated money from a clearing wallet. Not real.</small>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+
+{% if available %}
+<section class="card narrow">
+  <h2>Open another wallet</h2>
+  <form method="post" action="{{ url_for('web.open_wallet') }}" class="inline-form">
+    {{ csrf() }}
+    <label class="sr-only" for="currency">Currency</label>
+    <select name="currency" id="currency">{% for c in available %}<option>{{ c }}</option>{% endfor %}</select>
+    <button class="btn btn-primary" type="submit">Open wallet</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

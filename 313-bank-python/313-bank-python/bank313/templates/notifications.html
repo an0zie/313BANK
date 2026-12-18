@@ -1,0 +1,20 @@
+{% extends "app_base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block crumb %}Notifications{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow"><span class="pulse"></span> ACCOUNT ACTIVITY</div>
+    <h1>Notifications<span class="accent"> .</span></h1>
+  </div>
+</div>
+<section class="card narrow">
+  {% if rows %}
+  <ul class="list">
+    {% for n in rows %}
+    <li><div><b>{{ n.title }}{% if not n.read_at %} <span class="chip chip-new">new</span>{% endif %}</b><small class="muted">{{ n.body }}</small><small class="muted">{{ n.created_at|when }}</small></div></li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="muted">Nothing yet.</p>{% endif %}
+</section>
+{% endblock %}

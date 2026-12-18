@@ -1,0 +1,18 @@
+{% extends "app_base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block crumb %}{{ title }}{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow"><span class="pulse"></span> 313 BANK WORKSPACE</div>
+    <h1>{{ title }}<span class="accent"> .</span></h1>
+    <p class="muted">A clear place for everything that moves you forward.</p>
+  </div>
+  <span class="chip chip-soft">{{ phase }}</span>
+</div>
+<section class="card banner">
+  <b>This workspace is mapped and ready for its build phase</b>
+  <p class="muted">{{ description }}</p>
+</section>
+<a class="back-link" href="{{ url_for('web.home') }}">&larr; Back to overview</a>
+{% endblock %}
