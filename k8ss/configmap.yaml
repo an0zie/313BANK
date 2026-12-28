@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bank313-config
+  namespace: bank313
+data:
+  MAIL_MODE: "console"
+  RATE_LIMIT: "true"
+  BCRYPT_ROUNDS: "12"
+  SESSION_HOURS: "8"
+  DB_POOL_MAX: "10"
+  SHOW_DEV_LINKS: "false"
+  ENABLE_DEMO_FUNDING: "false"
+  AUTO_VERIFY_EMAIL: "false"
+  TRUSTED_PROXIES: "0"
+  BASE_URL: "http://localhost:8000"
+  COOKIE_SECURE: "false"
+

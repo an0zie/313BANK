@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: bank313-migrate
+  namespace: bank313
+spec:
+  backoffLimit: 2
+  template:
+    metadata:
+      labels:
+        app: bank313-migrate    
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: bank313-migrate
+          image: 313bankacrdkiuf.azurecr.io/bank313:v16
+          command: ["python","-m","bank313","migrate"]
+          envFrom:
+            - configMapRef:
+                name: bank313-config
+            - secretRef:
+                name: bank313-secrets
+              

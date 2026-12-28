@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bank313-app
+  namespace: bank313
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: bank313-app
+  strategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: bank313-app
+    spec:
+      containers:
+        - name: bank313-app
+          image: 313bankacrdkiuf.azurecr.io/bank313:v16
+          imagePullPolicy: IfNotPresent
+          envFrom:
+           - configMapRef:
+              name: bank313-config
+           - secretRef:
+              name: bank313-secrets 
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "250m"
+            limits:
+              memory: "256Mi"
+              cpu: "500m"
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 5

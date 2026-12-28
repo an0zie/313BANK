@@ -15,7 +15,7 @@ variable "acr_sku" {
 }
 variable "aks_vm_size" {
   type        = string
-  default     = "Standard_B2ats_v2"
+  default     = "Standard_D2s_v6"
   description = "the VM size of the Azure Kubernetes Service"
 }
 variable "tags" {

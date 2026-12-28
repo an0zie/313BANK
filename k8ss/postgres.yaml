@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: bank-db
+  namespace: bank313
+spec:
+  serviceName: bank-db
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bank-db
+  template:
+    metadata:
+      labels:
+        app: bank-db
+    spec:
+      containers:
+        - name: bank-db
+          image: postgres:16
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_USER
+              value: "bank313"
+            - name: POSTGRES_DB
+              value: "bank313"
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: bank313-secrets
+                  key: POSTGRES_PASSWORD
+            - name: PGDATA
+              value: "/var/lib/postgresql/data/pgdata"
+          volumeMounts:
+             - name: bank-db-data
+               mountPath: /var/lib/postgresql/data
+  volumeClaimTemplates:
+    - metadata:
+       name: bank-db-data
+      spec:
+       accessModes:
+        - ReadWriteOnce
+       resources:
+         requests:
+           storage: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bank-db
+  namespace: bank313
+spec:
+  selector:
+    app: bank-db
+  ports:
+    - port: 5432
+      targetPort: 5432
+
+
+
+
+
+
+
