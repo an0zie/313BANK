@@ -13,11 +13,21 @@ spec:
       restartPolicy: Never
       containers:
         - name: bank313-migrate
-          image: 313bankacrdkiuf.azurecr.io/bank313:v16
+          image: 313bankacrxjdhy.azurecr.io/bank313:v16
           command: ["python","-m","bank313","migrate"]
+          volumeMounts:
+            - name: secrets-store
+              mountPath: /mnt/secrets-store
+              readOnly: true
           envFrom:
             - configMapRef:
                 name: bank313-config
             - secretRef:
                 name: bank313-secrets
-              
+      volumes:
+         - name: secrets-store
+           csi:
+             driver: secrets-store.csi.k8s.io
+             readOnly: true
+             volumeAttributes:
+               secretProviderClass: bank313-kv

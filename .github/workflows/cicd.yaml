@@ -1,0 +1,69 @@
+name: CI-CD  Pipeline
+on:
+  push:
+    branches:
+      - main
+env:
+  RESOURCE_GROUP: ${{ secrets.RESOURCE_GROUP }}
+  REGISTRY: ${{ secrets.REGISTRY}}
+  CLUSTER_NAME: ${{ secrets.CLUSTER_NAME }}
+  IMAGE_NAME: bank313
+  NAMESPACE: bank313
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+    - name: checkout code
+      uses: actions/checkout@v4
+    - name: Azure Login
+      uses: azure/login@v2
+      with:
+        creds: ${{ secrets.CREDENTIALS }}
+    - name: ACR Login
+      run: az acr login --name $REGISTRY
+    - name: Build Image
+      run: |
+        IMAGE=$REGISTRY/$IMAGE_NAME:${{ github.sha }}
+        echo "IMAGE=$IMAGE" >> $GITHUB_ENV
+        docker build -f 313-bank-python/313-bank-python/Dockerfile -t $IMAGE 313-bank-python/313-bank-python/
+    - name: Push Image
+      run: docker push $IMAGE
+  
+    - name: look up ids
+      run: |
+        TENANT_ID=$(az account show --query tenantId -o tsv)
+        KV_NAME=$(az keyvault list --resource-group $RESOURCE_GROUP --query "[0].name" -o tsv)
+        CLIENT_ID=$(az aks show --resource-group $RESOURCE_GROUP --name $CLUSTER_NAME --query addonProfiles.azureKeyVaultSecretsProvider.identity.clientId -o tsv)
+        echo "::add-mask::$TENANT_ID"
+        echo "::add-mask::$KV_NAME"
+        echo "::add-mask::$CLIENT_ID"
+        echo "TENANT_ID=$TENANT_ID" >> $GITHUB_ENV
+        echo "KV_NAME=$KV_NAME" >> $GITHUB_ENV
+        echo "CLIENT_ID=$CLIENT_ID" >> $GITHUB_ENV
+    - name: filling placeholder in k8ss 
+      run: |
+        sed -i "s|image:.*|image: $IMAGE|" k8ss/migrate-job.yaml
+        sed -i "s|image:.*|image: $IMAGE|" k8ss/deployment.yaml
+        sed -i "s|CLIENT_ID|$CLIENT_ID|" k8ss/secretsproviderclass.yaml
+        sed -i "s|KV_NAME|$KV_NAME|" k8ss/secretsproviderclass.yaml
+        sed -i "s|TENANT_ID|$TENANT_ID|" k8ss/secretsproviderclass.yaml
+    - name: Get AKS Credentials
+      run: az aks get-credentails --resource-group $RESOURCE_GROUP --name $CLUSTER_NAME --overwrite-existing
+    - name: deploy the clusters
+      run: |
+       kubectl delete job bank313-migrate -n $NAMESPACE --ignore-not-found
+
+       kubectl apply -f k8ss/namespace.yaml
+       kubectl apply -f k8ss/configmap.yaml
+       kubectl apply -f k8ss/secretsproviderclass.yaml
+       kubectl apply -f k8ss/postgres.yaml
+       kubectl apply -f k8ss/migrate-job.yaml
+       kubectl wait --for=condition=complete job/bank313-migrate -n $NAMESPACE --timeout=300s
+       kubectl apply -f k8ss/deployment.yaml
+       kubectl apply -f k8ss/service.yaml
+    - name: get external ip 
+      run: |
+        kubectl get svc -n $NAMESPACE
+
+
+      

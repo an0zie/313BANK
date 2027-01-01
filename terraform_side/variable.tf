@@ -1,4 +1,4 @@
-variable "project_name"  {
+variable "project_name" {
   type        = string
   default     = "313_bank"
   description = "the name of the Devops project"
@@ -19,8 +19,8 @@ variable "aks_vm_size" {
   description = "the VM size of the Azure Kubernetes Service"
 }
 variable "tags" {
-  type        = map(string)
-  default     = {
+  type = map(string)
+  default = {
     environment = "Dev"
     owner       = "313bank"
   }
@@ -41,8 +41,8 @@ variable "storage_account_replication_type" {
   default     = "LRS"
   description = "the replication type of the Azure Storage Account"
 }
-variable "storage_container_name"{
-    type = string
-    default = "313bankstoragecontainer"
-    description = "the name of the Azure Storage Container"
-    }
+variable "storage_container_name" {
+  type        = string
+  default     = "313bankstoragecontainer"
+  description = "the name of the Azure Storage Container"
+}

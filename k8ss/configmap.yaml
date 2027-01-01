@@ -11,7 +11,7 @@ data:
   DB_POOL_MAX: "10"
   SHOW_DEV_LINKS: "false"
   ENABLE_DEMO_FUNDING: "false"
-  AUTO_VERIFY_EMAIL: "false"
+  AUTO_VERIFY_EMAIL: "true"
   TRUSTED_PROXIES: "0"
   BASE_URL: "http://localhost:8000"
   COOKIE_SECURE: "false"

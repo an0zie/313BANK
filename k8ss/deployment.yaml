@@ -17,8 +17,12 @@ spec:
     spec:
       containers:
         - name: bank313-app
-          image: 313bankacrdkiuf.azurecr.io/bank313:v16
+          image: 313bankacrxjdhy.azurecr.io/bank313:v16
           imagePullPolicy: IfNotPresent
+          volumeMounts:
+            - name: secrets-store
+              mountPath: /mnt/secrets-store
+              readOnly: true
           envFrom:
            - configMapRef:
               name: bank313-config
@@ -43,5 +47,14 @@ spec:
             httpGet:
               path: /health
               port: 8000
-            initialDelaySeconds: 10
+            initialDelaySeconds: 30
             periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 3
+      volumes:
+        - name: secrets-store
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: bank313-kv

@@ -34,6 +34,16 @@ spec:
           volumeMounts:
              - name: bank-db-data
                mountPath: /var/lib/postgresql/data
+             - name: secrets-store
+               mountPath: /mnt/secrets-store
+               readOnly: true 
+      volumes:
+        - name: secrets-store
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: bank313-kv
   volumeClaimTemplates:
     - metadata:
        name: bank-db-data
