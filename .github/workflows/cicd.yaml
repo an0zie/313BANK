@@ -33,7 +33,7 @@ jobs:
       run: |
         TENANT_ID=$(az account show --query tenantId -o tsv)
         KV_NAME=$(az keyvault list --resource-group $RESOURCE_GROUP --query "[0].name" -o tsv)
-        CLIENT_ID=$(az aks show --resource-group $RESOURCE_GROUP --name $CLUSTER_NAME --query addonProfiles.azureKeyVaultSecretsProvider.identity.clientId -o tsv)
+        CLIENT_ID=$(az aks show --resource-group $RESOURCE_GROUP --name $CLUSTER_NAME --query addonProfiles.azureKeyvaultSecretsProvider.identity.clientId -o tsv)
         echo "::add-mask::$TENANT_ID"
         echo "::add-mask::$KV_NAME"
         echo "::add-mask::$CLIENT_ID"
