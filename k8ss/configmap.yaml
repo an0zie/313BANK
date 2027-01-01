@@ -10,7 +10,7 @@ data:
   SESSION_HOURS: "8"
   DB_POOL_MAX: "10"
   SHOW_DEV_LINKS: "false"
-  ENABLE_DEMO_FUNDING: "false"
+  ENABLE_DEMO_FUNDING: "true"
   AUTO_VERIFY_EMAIL: "true"
   TRUSTED_PROXIES: "0"
   BASE_URL: "http://localhost:8000"
