@@ -57,6 +57,7 @@ jobs:
        kubectl apply -f k8ss/configmap.yaml
        kubectl apply -f k8ss/secretsproviderclass.yaml
        kubectl apply -f k8ss/postgres.yaml
+       kubectl rollout status statefulset/bank-db -n $NAMESPACE --timeout=300s
        kubectl apply -f k8ss/migrate-job.yaml
        kubectl wait --for=condition=complete job/bank313-migrate -n $NAMESPACE --timeout=300s
        kubectl apply -f k8ss/deployment.yaml
