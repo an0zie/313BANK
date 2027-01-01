@@ -48,7 +48,7 @@ jobs:
         sed -i "s|KV_NAME|$KV_NAME|" k8ss/secretsproviderclass.yaml
         sed -i "s|TENANT_ID|$TENANT_ID|" k8ss/secretsproviderclass.yaml
     - name: Get AKS Credentials
-      run: az aks get-credentails --resource-group $RESOURCE_GROUP --name $CLUSTER_NAME --overwrite-existing
+      run: az aks get-credentials --resource-group $RESOURCE_GROUP --name $CLUSTER_NAME --overwrite-existing
     - name: deploy the clusters
       run: |
        kubectl delete job bank313-migrate -n $NAMESPACE --ignore-not-found
